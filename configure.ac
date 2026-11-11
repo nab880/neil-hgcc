@@ -182,3 +182,15 @@ echo "Python             $pyexe"
 echo "Clang Toolchain    $found_clang"
 echo "---------------------------------------------------------------"
 
+# hgcc runs only the first word of CC/CXX on apps (see hgcclib.py); name what it ignores
+for hgcc_pair in CC:CFLAGS CXX:CXXFLAGS; do
+  hgcc_var=`echo $hgcc_pair | cut -d: -f1`
+  hgcc_flagvar=`echo $hgcc_pair | cut -d: -f2`
+  eval "hgcc_val=\$$hgcc_var"
+  hgcc_prog=`echo "$hgcc_val" | cut -d' ' -f1`
+  hgcc_extra=`echo "$hgcc_val" | cut -s -d' ' -f2-`
+  if test -n "$hgcc_extra"; then
+    AC_MSG_WARN([hgcc compiles apps with $hgcc_prog and ignores "$hgcc_extra" from $hgcc_var; put app flags in $hgcc_flagvar])
+  fi
+done
+

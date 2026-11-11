@@ -445,8 +445,9 @@ def run(typ, extraLibs=""):
     if mpi_inc not in args.I:
       args.I.append(mpi_inc)
 
-  # AC_PROG_CXX likes to stick CXXFLAGS into CXX
+  # AC_PROG_CC/AC_PROG_CXX can stick flags (e.g. -std=gnu23) into CC/CXX; keep just the compiler
   ctx.cxx = ctx.cxx.split(" ")[0]
+  ctx.cc = ctx.cc.split(" ")[0]
 
   #it is possible to override the host compilers use to do preprocessing/compilation
   if args.host_cxx:

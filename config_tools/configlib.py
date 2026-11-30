@@ -65,7 +65,7 @@ def getstatusoutput3(cmd,stdin=None,pipe=None):
         result, stderr = child.communicate()
         #Oh, and I love decoding byte strings manually
       if not result:
-        return 1, ""
+        return child.returncode, ""
       else:
         return child.returncode, result.decode("utf-8").rstrip("\n")
     except Exception as e:
